@@ -1,0 +1,169 @@
+decompose_research_goal:
+  description: >
+    Analyze the following research topic and create a comprehensive research plan.
+
+    TOPIC: {topic}
+
+    Produce a structured research plan in valid JSON format with the following schema:
+    {{
+      "main_question": "A single, precise research question",
+      "scope": "Brief statement of what is included and excluded",
+      "sub_topics": [
+        {{
+          "name": "Short descriptive name",
+          "description": "One-sentence description of this sub-topic",
+          "search_queries": ["query 1", "query 2", "query 3"],
+          "key_questions": ["What question 1?", "What question 2?"]
+        }}
+      ]
+    }}
+
+    Guidelines:
+    - Define exactly 4 focused, non-overlapping sub-topics
+    - Ensure together the sub-topics provide complete coverage of the main question
+    - Search queries should be specific enough to find relevant academic papers
+    - Think like a senior researcher: be precise, strategic, and comprehensive
+  expected_output: >
+    A valid JSON object matching the schema above — with a main_question, scope,
+    and exactly 4 sub_topics, each with a name, description, 3 search_queries,
+    and 2 key_questions.
+
+gather_research_materials:
+  description: >
+    You have been given a research plan. Your job is to gather academic sources
+    for the following topic: {topic}
+
+    Using your available search tools (ArXiv, Semantic Scholar, and web search
+    if available), systematically collect relevant papers for each sub-topic.
+
+    For each sub-topic identified in the research plan:
+    - Run 2–3 targeted searches using the provided search queries
+    - Prioritize papers published in 2020–2026 unless they are foundational works
+    - Aim for 3–5 high-quality sources per sub-topic (12–20 sources total)
+    - For each source, record: title, authors, year, publication venue, abstract
+      summary, URL or DOI, and a one-sentence note on relevance
+
+    Be thorough. Cover ALL sub-topics from the research plan.
+  expected_output: >
+    A structured bibliography in Markdown, organized under sub-topic headings.
+    For each source include:
+    - **Title** (bolded)
+    - Authors (use "et al." for 3+ authors)
+    - Year and publication venue
+    - 2–3 sentence abstract summary
+    - URL or DOI link
+    - *Relevance:* one sentence explaining why this source was included
+
+analyze_research_materials:
+  description: >
+    Analyze all gathered research materials on the topic: {topic}
+
+    Read through every collected source and produce a deep analytical report.
+    For each sub-topic, identify:
+      1. The 2–3 dominant methodologies or technical approaches being used
+      2. Key quantitative findings (include numbers and percentages where available)
+      3. Areas of scientific consensus across the literature
+      4. Active debates, contradictions, or open controversies
+      5. Notable research groups, institutions, or companies driving the field
+
+    Additionally:
+      - Identify 2–3 cross-cutting themes that span multiple sub-topics
+      - Identify the top 3 research gaps or unanswered questions
+      - Annotate every major claim with [Source: Author, Year]
+  expected_output: >
+    A detailed analytical report in Markdown with the following sections:
+    - One section per sub-topic covering methodologies, key findings,
+      consensus, debates, and notable actors
+    - A "Cross-Cutting Themes" section
+    - A "Research Gaps & Open Questions" section
+    - Every major claim cited as [Source: Author, Year]
+
+validate_and_critique:
+  description: >
+    Critically review the analytical report on: {topic}
+
+    This is a peer-review stage. For each major claim in the analysis:
+
+    1. VERIFY — Is this claim directly supported by a cited source?
+    2. FLAG — Identify any statements that appear to be hallucinations,
+       over-generalizations, or logical leaps beyond what the evidence supports
+    3. CHECK — Are there any internal contradictions between different sections?
+    4. RATE — Assign a confidence level (HIGH / MEDIUM / LOW) to major findings
+    5. SCORE — Provide an overall integrity score from 0 to 100
+
+    Be rigorous but constructive. This is academic peer review, not an attack.
+  expected_output: >
+    A structured validation report in Markdown:
+
+    ## Validation Summary
+    - **Overall Integrity Score:** XX/100
+    - **Verdict:** APPROVED | NEEDS_MINOR_REVISION | NEEDS_MAJOR_REVISION
+
+    ## Verified Claims (HIGH Confidence)
+    - [Claim] — Supported by [Source]
+
+    ## Medium-Confidence Claims
+    - [Claim] — Partially supported; note caveats
+
+    ## Flagged Issues
+    - **Issue:** [description] | **Severity:** HIGH/MEDIUM/LOW | **Fix:** [suggestion]
+
+    ## Final Recommendation
+    [Approved for synthesis / List required revisions]
+
+write_final_report:
+  description: >
+    Write a comprehensive, publication-quality research report on: {topic}
+
+    Using all analyzed and validated findings, produce a structured academic
+    report following these exact sections:
+
+    1. **Executive Summary** (~200 words) — key findings and strategic implications
+    2. **Introduction** — context, significance, and scope of this investigation
+    3. **Background** — essential prior knowledge the reader needs
+    4. **Findings** — one major section per sub-topic, with subsections for themes
+    5. **Synthesis** — how findings across sub-topics form a coherent bigger picture
+    6. **Research Gaps & Future Directions** — what remains unknown; promising avenues
+    7. **Conclusion** — summary of contributions and key takeaways
+
+    Requirements:
+    - Target length: 1800–2500 words
+    - Use Markdown headings (##, ###)
+    - Maintain in-text citations using [Author, Year] format
+    - Write in professional academic English
+    - Every claim must trace back to gathered evidence
+  expected_output: >
+    A complete research report in Markdown, 1800–2500 words, with all seven
+    sections fully populated, in-text citations throughout, and professional
+    academic writing style.
+
+format_citations_and_finalize:
+  description: >
+    Finalize and polish the research report on: {topic}
+
+    Perform the following steps in order:
+
+    1. Scan the entire report for all in-text citations [Author, Year]
+    2. Replace them with sequential numbered citations [1], [2], [3]...
+       in order of first appearance
+    3. Build a complete References section in APA 7th edition format,
+       numbered to match the in-text citations
+    4. Add DOI hyperlinks where available (format: https://doi.org/...)
+    5. Verify every in-text number [N] has a matching entry in References
+    6. Add a professional metadata header at the very top:
+       ---
+       title: [Report Title]
+       date: March 18, 2026
+       generated_by: AI Researcher Framework (CrewAI)
+       topic: {topic}
+       ---
+    7. Append the formatted References section at the end of the document
+
+    This is the final deliverable. It must be polished, complete, and correct.
+  expected_output: >
+    The complete, finalized research report in Markdown with:
+    - A YAML front-matter metadata header
+    - Full report body (all 7 sections) with numbered in-text citations [N]
+    - A "## References" section at the end in APA 7th edition format
+    - DOI hyperlinks for all available references
+    - Ready to publish or share professionally
