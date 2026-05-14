@@ -44,6 +44,10 @@ gather_research_materials:
       summary, URL or DOI, and a one-sentence note on relevance
 
     Be thorough. Cover ALL sub-topics from the research plan.
+
+    IMPORTANT: Record every DOI exactly as returned by the search tool.
+    These DOIs are the authoritative reference list. Downstream agents will
+    only be permitted to cite papers that appear in this bibliography.
   expected_output: >
     A structured bibliography in Markdown, organized under sub-topic headings.
     For each source include:
@@ -51,7 +55,7 @@ gather_research_materials:
     - Authors (use "et al." for 3+ authors)
     - Year and publication venue
     - 2–3 sentence abstract summary
-    - URL or DOI link
+    - URL or DOI link (exact, as returned by the search tool)
     - *Relevance:* one sentence explaining why this source was included
 
 analyze_research_materials:
@@ -70,13 +74,19 @@ analyze_research_materials:
       - Identify 2–3 cross-cutting themes that span multiple sub-topics
       - Identify the top 3 research gaps or unanswered questions
       - Annotate every major claim with [Source: Author, Year]
+
+    CRITICAL: Only cite papers that appear in the Retrieval Agent's bibliography
+    (provided in your context). Do not cite any paper not explicitly listed there.
+    If a point cannot be supported by a retrieved source, state it as general
+    background without a citation rather than inventing one.
   expected_output: >
     A detailed analytical report in Markdown with the following sections:
     - One section per sub-topic covering methodologies, key findings,
       consensus, debates, and notable actors
     - A "Cross-Cutting Themes" section
     - A "Research Gaps & Open Questions" section
-    - Every major claim cited as [Source: Author, Year]
+    - Every major claim cited as [Source: Author, Year], using only papers
+      from the retrieved bibliography
 
 validate_and_critique:
   description: >
@@ -90,6 +100,9 @@ validate_and_critique:
     3. CHECK — Are there any internal contradictions between different sections?
     4. RATE — Assign a confidence level (HIGH / MEDIUM / LOW) to major findings
     5. SCORE — Provide an overall integrity score from 0 to 100
+
+    Pay special attention to citations: flag any [Author, Year] reference that
+    does not appear in the Retrieval Agent's bibliography as a potential hallucination.
 
     Be rigorous but constructive. This is academic peer review, not an attack.
   expected_output: >
@@ -132,38 +145,80 @@ write_final_report:
     - Maintain in-text citations using [Author, Year] format
     - Write in professional academic English
     - Every claim must trace back to gathered evidence
+
+    CRITICAL CONSTRAINT: You may ONLY cite papers that appear in the Retrieval
+    Agent's bibliography (provided in your context). Do NOT draw on papers from
+    memory, training knowledge, or any source not explicitly listed in the
+    retrieved bibliography. If a point cannot be supported by a retrieved paper,
+    write it as general background context without a citation. It is better to
+    make an uncited general statement than to fabricate a citation.
   expected_output: >
     A complete research report in Markdown, 1800–2500 words, with all seven
-    sections fully populated, in-text citations throughout, and professional
-    academic writing style.
+    sections fully populated, in-text citations throughout using only retrieved
+    sources, and professional academic writing style.
 
 format_citations_and_finalize:
   description: >
     Finalize and polish the research report on: {topic}
 
+    You have been provided with two inputs in your context:
+      1. The Retrieval Agent's bibliography — this is the AUTHORITATIVE SOURCE LIST.
+         You may only include references drawn from this list.
+      2. The draft report from the Synthesis Agent.
+
     Perform the following steps in order:
 
-    1. Scan the entire report for all in-text citations [Author, Year]
-    2. Replace them with sequential numbered citations [1], [2], [3]...
-       in order of first appearance
-    3. Build a complete References section in APA 7th edition format,
-       numbered to match the in-text citations
-    4. Add DOI hyperlinks where available (format: https://doi.org/...)
-    5. Verify every in-text number [N] has a matching entry in References
-    6. Add a professional metadata header at the very top:
-       ---
-       title: [Report Title]
-       date: March 18, 2026
-       generated_by: AI Researcher Framework (CrewAI)
-       topic: {topic}
-       ---
-    7. Append the formatted References section at the end of the document
+    STEP 1 — AUDIT IN-TEXT CITATIONS
+    Scan every [Author, Year] citation in the draft report.
+    For each one, check whether it matches a paper in the Retrieval Agent's
+    bibliography. If it does NOT match, replace the citation with [UNVERIFIED]
+    and add it to an "Unverified Citations" note at the end of the document.
+    Do NOT invent, reconstruct from memory, or fabricate any reference entry.
 
-    This is the final deliverable. It must be polished, complete, and correct.
+    STEP 2 — BUILD THE REFERENCE LIST
+    Using only papers confirmed in the Retrieval Agent's bibliography,
+    replace [Author, Year] citations with sequential numbered citations
+    [1], [2], [3]... in order of first appearance.
+    Build a complete References section in APA 7th edition format,
+    numbered to match the in-text citations.
+    Add DOI hyperlinks where the bibliography provides them
+    (format: https://doi.org/...).
+
+    STEP 3 — VALIDATE DOIS
+    Call the "DOI Citation Validator" tool with the full text of your
+    References section. This step is MANDATORY — do not skip it.
+    Remove any reference flagged as invalid (HTTP 404 — likely hallucinated).
+    For DOIs flagged as unresolvable (network timeout), keep the reference
+    but append "(DOI unverified)" after the entry.
+
+    STEP 4 — FINAL CHECKS
+    Verify every in-text number [N] has a matching entry in References.
+    Verify no reference appears that was not in the Retrieval Agent's bibliography.
+
+    STEP 5 — ADD METADATA HEADER
+    Add a professional metadata header at the very top:
+    ---
+    title: [Report Title]
+    date: March 18, 2026
+    generated_by: AI Researcher Framework (CrewAI)
+    topic: {topic}
+    ---
+
+    STEP 6 — APPEND REFERENCES AND NOTES
+    Append the formatted References section at the end.
+    If any [UNVERIFIED] citations remain, append an "## Unverified Citations"
+    section listing them so the reader knows what requires manual follow-up.
+
+    This is the final deliverable. Accuracy and honesty take priority over
+    completeness — a shorter, verified reference list is better than a longer,
+    fabricated one.
   expected_output: >
     The complete, finalized research report in Markdown with:
     - A YAML front-matter metadata header
     - Full report body (all 7 sections) with numbered in-text citations [N]
-    - A "## References" section at the end in APA 7th edition format
-    - DOI hyperlinks for all available references
+      drawn exclusively from the retrieved bibliography
+    - A "## References" section in APA 7th edition format with DOI links,
+      containing only DOI-validated or retrieval-confirmed entries
+    - Optionally, a "## Unverified Citations" section for any [Author, Year]
+      references that could not be matched to the retrieved bibliography
     - Ready to publish or share professionally
