@@ -1,6 +1,6 @@
 # AI Researcher Framework
 
-[![CI](https://github.com/yourusername/ai-researcher-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/ai-researcher-framework/actions)
+(https://github.com/raymondeakiki/researcher_framework)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -12,7 +12,11 @@ Built with **CrewAI**, **OpenAI GPT-4o**, **ArXiv API**, **Semantic Scholar API*
 
 ## Demo
 
-![Streamlit UI showing integrity score badge and pipeline progress](docs/screenshot.png)
+<p align="center">
+  <img src="docs/1.png" width="32%" alt="Pipeline Progress" />
+  <img src="docs/2.png" width="32%" alt="Integrity Report" />
+  <img src="docs/3.png" width="32%" alt="Research Report" />
+</p>
 
 **Sample outputs** (real runs, no edits):
 - [Solid-State Batteries](examples/outputs/solid_state_batteries.md)
@@ -174,7 +178,7 @@ ai_researcher_framework/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/ai-researcher-framework.git
+git clone https://github.com/raymondeakiki/researcher_framework.git
 cd ai-researcher-framework
 
 # 2. Create and activate virtual environment

@@ -25,7 +25,8 @@ st.set_page_config(
 )
 
 # ── Custom CSS ────────────────────────────────────────────────────────────────
-st.markdown("""
+st.markdown(
+    """
 <style>
     .score-badge {
         display: inline-block;
@@ -56,7 +57,9 @@ st.markdown("""
         color: #6c757d;
     }
 </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
@@ -100,7 +103,9 @@ with st.sidebar:
         st.markdown(f"{icon} **{name}** — *{desc}*")
 
     st.divider()
-    st.caption("Built by Raymonde Akiki · [GitHub](https://github.com/yourusername/ai-researcher-framework)")
+    st.caption(
+        "Built by Raymonde Akiki · [GitHub](https://github.com/raymondeakiki/researcher_framework)"
+    )
 
 
 # ── Main area ─────────────────────────────────────────────────────────────────
@@ -125,15 +130,15 @@ with col2:
 
 # ── Run pipeline ──────────────────────────────────────────────────────────────
 STAGE_LABELS = {
-    "init":      "Initializing agents",
+    "init": "Initializing agents",
     "decompose": "Orchestrator: decomposing topic",
-    "retrieve":  "Retrieval Agent: searching databases",
-    "analyze":   "Analysis Agent: extracting insights",
-    "critique":  "Critique Agent: validating findings",
-    "synthesize":"Synthesis Agent: writing report",
-    "cite":      "Citation Agent: verifying references",
-    "scoring":   "Extracting integrity score",
-    "saving":    "Saving report",
+    "retrieve": "Retrieval Agent: searching databases",
+    "analyze": "Analysis Agent: extracting insights",
+    "critique": "Critique Agent: validating findings",
+    "synthesize": "Synthesis Agent: writing report",
+    "cite": "Citation Agent: verifying references",
+    "scoring": "Extracting integrity score",
+    "saving": "Saving report",
 }
 
 if run_btn:
@@ -169,6 +174,7 @@ if run_btn:
         try:
             sys.path.insert(0, str(Path(__file__).parent))
             from src.crew.research_crew import ResearchCrew
+
             crew = ResearchCrew(
                 topic=topic.strip(),
                 model=model,
@@ -225,10 +231,10 @@ if run_btn:
     st.subheader("Integrity Report")
 
     score_css = {
-        "Excellent":   "score-excellent",
-        "Good":        "score-good",
-        "Acceptable":  "score-acceptable",
-        "Poor":        "score-poor",
+        "Excellent": "score-excellent",
+        "Good": "score-good",
+        "Acceptable": "score-acceptable",
+        "Poor": "score-poor",
     }.get(integrity.score_label(), "score-good")
 
     col_score, col_verdict, col_issues = st.columns(3)
@@ -236,8 +242,8 @@ if run_btn:
     with col_score:
         st.markdown(
             f'<div class="score-badge {score_css}">'
-            f'{integrity.score}/100</div>'
-            f'<div>{integrity.score_label()}</div>',
+            f"{integrity.score}/100</div>"
+            f"<div>{integrity.score_label()}</div>",
             unsafe_allow_html=True,
         )
         st.caption("Integrity Score")
