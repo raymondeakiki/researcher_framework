@@ -19,8 +19,8 @@ Built with **CrewAI**, **OpenAI GPT-4o**, **ArXiv API**, **Semantic Scholar API*
 </p>
 
 **Sample outputs** (real runs, no edits):
-- [Solid-State Batteries](examples/outputs/solid_state_batteries.md)
-- [Self-Organizing Maps](examples/outputs/self_organizing_maps.md)
+- [Neuroscience of psychedelics](examples/the_neuroscience_of_psychedelics_as_therapeutic_ag_20260514_221335.md)
+- [Self-Organizing Maps](examples/self_organizing_maps_in_2025_20260514_223936.md)
 
 ---
 
